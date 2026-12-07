@@ -1,0 +1,215 @@
+PRODUCT PHOTO CREDITS
+=====================
+
+All images in this folder were downloaded from Pexels on 2026-12-07.
+License: Pexels License - free for personal and commercial use; attribution is not required.
+License page: https://www.pexels.com/license/
+Terms (commercial use): https://www.pexels.com/terms-of-service/
+
+Every image below was downloaded from its Pexels photo page / API response. No image IDs were guessed.
+
+All JPEGs were resized to fit within 1800x1800 px at JPEG quality 82 (tshirt-02 was re-encoded at quality 88 to stay above 50 KB).
+Full-resolution originals are kept outside public/ in: products-original/
+
+sneaker-01.jpg
+  Photographer: Hurrah suhail
+  Source page:  https://www.pexels.com/photo/photo-of-sneakers-on-top-of-red-cloth-11324546/
+  License:      Pexels License (free for commercial use, no attribution required)
+  Original:     4000x6000 px source
+  Current file: 1200x1800 px, 181.7 KB
+
+sneaker-02.jpg
+  Photographer: Hurrah suhail
+  Source page:  https://www.pexels.com/photo/white-sneakers-on-red-background-11324547/
+  License:      Pexels License (free for commercial use, no attribution required)
+  Original:     4000x6000 px source
+  Current file: 1200x1800 px, 135.8 KB
+
+sneaker-03.jpg
+  Photographer: Hurrah suhail
+  Source page:  https://www.pexels.com/photo/white-shoes-on-a-red-background-11324527/
+  License:      Pexels License (free for commercial use, no attribution required)
+  Original:     4000x6000 px source
+  Current file: 1200x1800 px, 152.6 KB
+
+sneaker-04.jpg
+  Photographer: Ahimsa -  OM
+  Source page:  https://www.pexels.com/photo/vibrant-red-sneakers-on-black-background-31688978/
+  License:      Pexels License (free for commercial use, no attribution required)
+  Original:     4681x3888 px source
+  Current file: 1800x1495 px, 269.0 KB
+
+sneaker-05.jpg
+  Photographer: Montage Art Media
+  Source page:  https://www.pexels.com/photo/white-sneaker-shoes-in-close-up-photography-6705219/
+  License:      Pexels License (free for commercial use, no attribution required)
+  Original:     5086x3752 px source
+  Current file: 1800x1328 px, 282.5 KB
+
+sneaker-06.jpg
+  Photographer: Lappen Fashion
+  Source page:  https://www.pexels.com/photo/a-white-low-cut-sneakers-4296075/
+  License:      Pexels License (free for commercial use, no attribution required)
+  Original:     3648x3648 px source
+  Current file: 1800x1800 px, 341.4 KB
+
+sneaker-07.jpg
+  Photographer: kaboompics
+  Source page:  https://www.pexels.com/photo/white-sneakers-on-a-chair-7193623/
+  License:      Pexels License (free for commercial use, no attribution required)
+  Original:     6720x4480 px source
+  Current file: 1800x1200 px, 213.2 KB
+
+sneaker-08.jpg
+  Photographer: kaboompics
+  Source page:  https://www.pexels.com/photo/white-shoes-on-floor-7193634/
+  License:      Pexels License (free for commercial use, no attribution required)
+  Original:     6720x4480 px source
+  Current file: 1800x1200 px, 104.1 KB
+
+sneaker-09.jpg
+  Photographer: Katana
+  Source page:  https://www.pexels.com/photo/close-up-shot-of-pair-of-shoes-7382903/
+  License:      Pexels License (free for commercial use, no attribution required)
+  Original:     2304x3456 px source
+  Current file: 1200x1800 px, 198.8 KB
+
+sneaker-10.jpg
+  Photographer: Web Donut
+  Source page:  https://www.pexels.com/photo/pair-of-blue-lace-up-sneakers-19090/
+  License:      Pexels License (free for commercial use, no attribution required)
+  Original:     4087x2495 px source
+  Current file: 1800x1099 px, 171.3 KB
+
+sneaker-11.jpg
+  Photographer: Omar Markhieh
+  Source page:  https://www.pexels.com/photo/close-up-photo-of-blue-shoes-1447257/
+  License:      Pexels License (free for commercial use, no attribution required)
+  Original:     5011x3819 px source
+  Current file: 1800x1372 px, 249.1 KB
+
+sneaker-12.jpg
+  Photographer: Efrem  Efre
+  Source page:  https://www.pexels.com/photo/red-and-white-sneakers-12526086/
+  License:      Pexels License (free for commercial use, no attribution required)
+  Original:     6960x4640 px source
+  Current file: 1800x1200 px, 176.4 KB
+
+hoodie-01.jpg
+  Photographer: Sagar Baid
+  Source page:  https://www.pexels.com/photo/hoodies-in-all-the-q-of-the-rainbow-17076381/
+  License:      Pexels License (free for commercial use, no attribution required)
+  Original:     3024x4032 px source
+  Current file: 1350x1800 px, 347.1 KB
+
+hoodie-02.jpg
+  Photographer: Ron Lach
+  Source page:  https://www.pexels.com/photo/fashion-shopping-indoors-no-people-9594669/
+  License:      Pexels License (free for commercial use, no attribution required)
+  Original:     5304x7952 px source
+  Current file: 1201x1800 px, 146.3 KB
+
+hoodie-03.jpg
+  Photographer: Artem Podrez
+  Source page:  https://www.pexels.com/photo/a-person-holding-a-brown-hoodie-6786666/
+  License:      Pexels License (free for commercial use, no attribution required)
+  Original:     2160x3840 px source
+  Current file: 1013x1800 px, 86.0 KB
+
+hoodie-04.jpg
+  Photographer: MART  PRODUCTION
+  Source page:  https://www.pexels.com/photo/person-in-white-hoodie-jacket-8217415/
+  License:      Pexels License (free for commercial use, no attribution required)
+  Original:     4000x6000 px source
+  Current file: 1200x1800 px, 59.5 KB
+
+hoodie-05.jpg
+  Photographer: yaroslav -
+  Source page:  https://www.pexels.com/photo/hoodies-lying-down-on-grass-18404159/
+  License:      Pexels License (free for commercial use, no attribution required)
+  Original:     2760x4912 px source
+  Current file: 1011x1800 px, 420.0 KB
+
+hoodie-06.jpg
+  Photographer: Ralitsa Racheva
+  Source page:  https://www.pexels.com/photo/a-person-holding-a-white-hoodie-jacket-11115898/
+  License:      Pexels License (free for commercial use, no attribution required)
+  Original:     4000x5334 px source
+  Current file: 1350x1800 px, 83.9 KB
+
+tshirt-01.jpg
+  Photographer: Marina Podrez
+  Source page:  https://www.pexels.com/photo/white-t-shirt-hanging-on-a-rack-11671964/
+  License:      Pexels License (free for commercial use, no attribution required)
+  Original:     5472x3648 px source
+  Current file: 1800x1200 px, 59.0 KB
+
+tshirt-02.jpg
+  Photographer: mockupbee
+  Source page:  https://www.pexels.com/photo/white-t-shirt-on-white-surface-12039633/
+  License:      Pexels License (free for commercial use, no attribution required)
+  Original:     3000x2000 px source
+  Current file: 1800x1200 px, 64.9 KB
+
+tshirt-03.jpg
+  Photographer: Hanna Pad
+  Source page:  https://www.pexels.com/photo/a-black-shirt-hanging-on-the-wall-8532616/
+  License:      Pexels License (free for commercial use, no attribution required)
+  Original:     6240x4160 px source
+  Current file: 1800x1200 px, 151.6 KB
+
+tshirt-04.jpg
+  Photographer: Hanna Pad
+  Source page:  https://www.pexels.com/photo/a-black-shirt-hanging-on-the-wall-8532638/
+  License:      Pexels License (free for commercial use, no attribution required)
+  Original:     6172x4115 px source
+  Current file: 1800x1200 px, 262.1 KB
+
+tshirt-05.jpg
+  Photographer: dayong tien
+  Source page:  https://www.pexels.com/photo/white-t-shirt-hanging-on-a-hanger-18257675/
+  License:      Pexels License (free for commercial use, no attribution required)
+  Original:     3168x4663 px source
+  Current file: 1223x1800 px, 87.1 KB
+
+tshirt-06.jpg
+  Photographer: Angela Roma
+  Source page:  https://www.pexels.com/photo/t-shirt-with-tag-hanging-on-counter-7319172/
+  License:      Pexels License (free for commercial use, no attribution required)
+  Original:     3360x5040 px source
+  Current file: 1200x1800 px, 189.0 KB
+
+hero-01.jpg
+  Photographer: Ron Lach
+  Source page:  https://www.pexels.com/photo/a-clothes-in-the-store-8311890/
+  License:      Pexels License (free for commercial use, no attribution required)
+  Original:     6240x4160 px source
+  Current file: 1800x1200 px, 273.2 KB
+
+hero-02.jpg
+  Photographer: atelierbyvineeth . . .
+  Source page:  https://www.pexels.com/photo/stylish-boutique-interior-with-clothes-display-35045845/
+  License:      Pexels License (free for commercial use, no attribution required)
+  Original:     6240x4160 px source
+  Current file: 1800x1200 px, 286.1 KB
+
+category-sneakers.jpg
+  Photographer: Hurrah suhail
+  Source page:  https://www.pexels.com/photo/white-shoes-on-a-red-textile-background-11324548/
+  License:      Pexels License (free for commercial use, no attribution required)
+  Original:     6000x4000 px source
+  Current file: 1800x1200 px, 224.9 KB
+
+category-hoodies.jpg
+  Photographer: Sagar Baid
+  Source page:  https://www.pexels.com/photo/hoodies-in-all-the-q-of-the-rainbow-17076381/
+  License:      Pexels License (free for commercial use, no attribution required)
+  Original:     3024x4032 px source
+  Current file: 1800x1013 px, 271.2 KB [cropped to 16:9 from the source photo for use as a category banner]
+
+category-tshirts.jpg
+  Photographer: Mr. Mockup
+  Source page:  https://www.pexels.com/photo/a-blank-white-shirt-12025472/
+  License:      Pexels License (free for commercial use, no attribution required)
+  Original:     7600x5066 px source
+  Current file: 1800x1200 px, 55.6 KB
