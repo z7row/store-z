@@ -4,7 +4,7 @@ import { TrackOrder } from "@/components/track-order";
 
 export const metadata: Metadata = {
   title: "تتبع الطلب",
-  description: "اعرف حالة طلبك من سكة: جديد، مؤكد، تم الشحن، تم التوصيل.",
+  description: "اعرف حالة طلبك من Store x: جديد، مؤكد، تم الشحن، تم التوصيل.",
 };
 
 export default function TrackPage() {

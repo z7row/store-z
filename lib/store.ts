@@ -254,7 +254,7 @@ export const useStore = create<StoreState>()(
         })),
     }),
     {
-      name: "sekka-store-v1",
+      name: "store-x-store-v1",
       version: 1,
       skipHydration: true,
       partialize: (state) => ({

@@ -12,7 +12,7 @@ import { WHATSAPP_NUMBER } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "الشحن والاسترجاع",
   description:
-    "سياسة الشحن والتوصيل والاستبدال والاسترجاع في سكة. شحن لكل المحافظات واستبدال خلال 14 يوم.",
+    "سياسة الشحن والتوصيل والاستبدال والاسترجاع في Store x. شحن لكل المحافظات واستبدال خلال 14 يوم.",
 };
 
 const REGION_FEES = [

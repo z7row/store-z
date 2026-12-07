@@ -7,7 +7,7 @@ export function Hero() {
     <section className="relative h-[62vh] min-h-[430px] max-h-[700px] w-full overflow-hidden bg-ink">
       <Image
         src="/products/hero-01.jpg"
-        alt="موديل بيلبس سنيكرز وهودي من تشكيلة سكة"
+        alt="موديل بيلبس سنيكرز وهودي من تشكيلة Store x"
         fill
         priority
         sizes="100vw"

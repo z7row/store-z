@@ -11,14 +11,14 @@ const readex = Readex_Pro({
 
 export const metadata: Metadata = {
   title: {
-    default: "سكة — سنيكرز واستريت وير",
-    template: "%s | سكة",
+    default: "Store x — سنيكرز واستريت وير",
+    template: "%s | Store x",
   },
   description:
-    "سكة: سنيكرز وتيشيرتات وهوديز بستايل الشارع. شحن لكل المحافظات والدفع عند الاستلام.",
-  metadataBase: new URL("https://sekka.example"),
+    "Store x: سنيكرز وتيشيرتات وهوديز بستايل الشارع. شحن لكل المحافظات والدفع عند الاستلام.",
+  metadataBase: new URL("https://storex.example"),
   openGraph: {
-    title: "سكة — سنيكرز واستريت وير",
+    title: "Store x — سنيكرز واستريت وير",
     description:
       "سنيكرز وتيشيرتات وهوديز بستايل الشارع. شحن لكل محافظات مصر.",
     locale: "ar_EG",

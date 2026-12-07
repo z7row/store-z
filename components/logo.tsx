@@ -11,7 +11,7 @@ export function Logo({
   return (
     <Link
       href="/"
-      aria-label="سكة — الصفحة الرئيسية"
+      aria-label="Store x — الصفحة الرئيسية"
       className={cn(
         "inline-flex flex-col items-start leading-none",
         light ? "text-canvas" : "text-ink",
@@ -19,10 +19,10 @@ export function Logo({
       )}
     >
       <span className="text-[26px] font-bold leading-none tracking-tight">
-        سكة
+        Store x
       </span>
       <span className="mt-1 text-[9px] font-medium tracking-[0.35em] opacity-60">
-        SEKKA
+        STORE X
       </span>
     </Link>
   );

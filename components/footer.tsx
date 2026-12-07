@@ -111,8 +111,8 @@ export function Footer() {
             </li>
             <li className="flex items-start gap-2">
               <Mail className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.75} />
-              <a href="mailto:hello@sekka.eg" className="hover:text-ink">
-                hello@sekka.eg
+              <a href="mailto:hello@storex.eg" className="hover:text-ink">
+                hello@storex.eg
               </a>
             </li>
             <li className="flex items-start gap-2">
@@ -129,7 +129,7 @@ export function Footer() {
 
       <div className="border-t border-hairline-soft">
         <div className="container-store flex flex-col items-center justify-between gap-3 py-5 text-xs text-mute sm:flex-row">
-          <p>© 2026 سكة. جميع الحقوق محفوظة.</p>
+          <p>© 2026 Store x. جميع الحقوق محفوظة.</p>
           <div className="flex items-center gap-3">
             <span className="rounded-full bg-cloud px-3 py-1 text-[11px] font-medium text-ink">
               نسخة تجريبية
@@ -138,6 +138,18 @@ export function Footer() {
           </div>
         </div>
       </div>
+      <p className="border-t border-hairline-soft py-5 text-center text-[11px] text-mute">
+        صنع هذا المتجر بواسطة{" "}
+        <a
+          href="https://z7row.zeyadmaher177.workers.dev"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hover:text-ink underline underline-offset-2"
+        >
+          z7row
+        </a>
+        .
+      </p>
     </footer>
   );
 }

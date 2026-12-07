@@ -1,4 +1,4 @@
-# سكة — SEKKA
+# Store x — سنيكرز واستريت وير
 
 متجر تجريبي لسنيكرز واستريت وير، مبني بـ Next.js 15 (App Router)، TypeScript،
 Tailwind، shadcn/ui، و Zustand. كل البيانات محلية في المتصفح (localStorage) —

@@ -41,7 +41,7 @@ export default function NotFound() {
 
       <div className="border-t border-hairline-soft">
         <div className="container-store flex flex-col items-center justify-between gap-2 py-5 text-xs text-mute sm:flex-row">
-          <p>© 2026 سكة. جميع الحقوق محفوظة.</p>
+          <p>© 2026 Store x. جميع الحقوق محفوظة.</p>
           <span className="rounded-full bg-cloud px-3 py-1 text-[11px] font-medium text-ink">
             نسخة تجريبية
           </span>

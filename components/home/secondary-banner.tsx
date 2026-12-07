@@ -7,7 +7,7 @@ export function SecondaryBanner() {
     <section className="relative h-[380px] w-full overflow-hidden bg-ink md:h-[460px]">
       <Image
         src="/products/hero-02.jpg"
-        alt="هودي شتوي من تشكيلة سكة"
+        alt="هودي شتوي من تشكيلة Store x"
         fill
         sizes="100vw"
         className="object-cover object-center"

@@ -80,7 +80,7 @@ export function cartWhatsAppMessage(
       )}`,
   );
   return [
-    "أهلاً، عايز أطلب من سكة:",
+    "أهلاً، عايز أطلب من Store x:",
     ...lines,
     "",
     `الإجمالي: ${formatEGP(total)}`,
@@ -95,7 +95,7 @@ export function productWhatsAppMessage(
   quantity: number,
 ) {
   return [
-    "أهلاً، عايز أطلب من سكة:",
+    "أهلاً، عايز أطلب من Store x:",
     `• ${name} — مقاس ${size} — ${color} — عدد ${quantity}`,
     "",
     `الإجمالي: ${formatEGP(price * quantity)}`,

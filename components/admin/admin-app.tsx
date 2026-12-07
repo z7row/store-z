@@ -11,7 +11,7 @@ import { AdminStats } from "./admin-stats";
 import { OrdersPanel } from "./orders-panel";
 import { ProductsPanel } from "./products-panel";
 
-const SESSION_KEY = "sekka-admin-demo";
+const SESSION_KEY = "store-x-admin-demo";
 
 export function AdminApp() {
   const [authed, setAuthed] = useState(false);

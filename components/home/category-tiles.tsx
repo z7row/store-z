@@ -8,21 +8,21 @@ const TILES = [
     subtitle: "من 890 ج.م",
     href: "/products?category=sneakers",
     image: "/products/category-sneakers.jpg",
-    alt: "تشكيلة سنيكرز من سكة",
+    alt: "تشكيلة سنيكرز من Store x",
   },
   {
     title: "تيشيرتات",
     subtitle: "من 490 ج.م",
     href: "/products?category=tshirts",
     image: "/products/category-tshirts.jpg",
-    alt: "تشكيلة تيشيرتات من سكة",
+    alt: "تشكيلة تيشيرتات من Store x",
   },
   {
     title: "ملابس علوية",
     subtitle: "من 1,150 ج.م",
     href: "/products?category=tops",
     image: "/products/category-hoodies.jpg",
-    alt: "تشكيلة هوديز وملابس علوية من سكة",
+    alt: "تشكيلة هوديز وملابس علوية من Store x",
   },
 ];
 
