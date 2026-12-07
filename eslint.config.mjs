@@ -18,9 +18,11 @@ const eslintConfig = [
       "build/**",
       ".netlify/**",
       ".cloudflare/**",
-      "next-env.d.ts",
-      "vinext/**",
+      ".open-next/**",
       ".vinext/**",
+      ".wrangler/**",
+      "dist/**",
+      "next-env.d.ts",
     ],
   },
 ];
