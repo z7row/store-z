@@ -13,9 +13,9 @@ export function Hero() {
         sizes="100vw"
         className="object-cover object-center"
       />
-      <div className="absolute inset-x-0 bottom-0 h-2/3 bg-linear-to-t from-black/60 via-black/20 to-transparent" aria-hidden />
+      <div className="absolute inset-x-0 bottom-0 h-2/3 bg-linear-to-t from-canvas/90 via-canvas/35 to-transparent" aria-hidden />
       <div className="container-store relative flex h-full items-end pb-10 md:pb-16">
-        <div className="max-w-2xl text-white">
+        <div className="max-w-2xl text-ink">
           <h1 className="type-display">
             كل شارع
             <br />
