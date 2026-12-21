@@ -15,43 +15,40 @@ export function useBranding() {
   return useContext(BrandingContext);
 }
 
-function hexToRgb(hex: string) {
-  const clean = hex.replace("#", "");
-  return {
-    r: parseInt(clean.slice(0, 2), 16),
-    g: parseInt(clean.slice(2, 4), 16),
-    b: parseInt(clean.slice(4, 6), 16),
-  };
-}
+// Client-side store map for URL-based branding without database lookups.
+// Add slugs here as you deploy new stores; each maps to a full ClientStore.
+const STORE_MAP: Record<string, ClientStore> = {
+  // Example entries - replace/replenish with your actual store slugs and branding:
+  // "my-store": { slug: "my-store", client: "client-name", name: "My Store", type: "fashion", color1: "#111111", color2: "#ffffff", createdAt: new Date().toISOString() },
+};
 
 export function BrandingProvider({ children }: { children: React.ReactNode }) {
   const searchParams = useSearchParams();
   const slug = searchParams.get("store");
-  const [store, setStore] = useState<ClientStore | null>(null);
-  const [loading, setLoading] = useState(Boolean(slug));
+  const hasSlug = !!slug;
 
+  // Initial state: if ?store=slug is present, look it up in the client-side map
+  // otherwise store is null and we show no branded styling
+  const [store, setStore] = useState<ClientStore | null>(
+    hasSlug ? (STORE_MAP[slug] ?? null) : null
+  );
+  const [loading, setLoading] = useState(hasSlug ? !!STORE_MAP[slug] : false);
+
+  // If slug changed (SPA navigation), re-lookup without re-fetching API
   useEffect(() => {
     if (!slug) {
       setStore(null);
       setLoading(false);
       return;
     }
-    let cancelled = false;
-    setLoading(true);
-    fetch(`/api/stores/${encodeURIComponent(slug)}`, { cache: "no-store" })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: ClientStore | null) => {
-        if (!cancelled) setStore(data);
-      })
-      .catch(() => {
-        if (!cancelled) setStore(null);
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
-      });
-    return () => { cancelled = true; };
-  }, [slug]);
+    const found = STORE_MAP[slug] ?? null;
+    if (found !== store) {
+      setStore(found);
+      setLoading(!!found);
+    }
+  }, [slug, store]);
 
+  // Apply branding colors/attrs to <html> immediately based on the store state
   useEffect(() => {
     const root = document.documentElement;
     if (!store) {
@@ -63,30 +60,28 @@ export function BrandingProvider({ children }: { children: React.ReactNode }) {
       root.style.removeProperty("--color-hairline-soft");
       root.style.removeProperty("--color-sale");
       root.style.removeProperty("--color-success");
+      document.title = "Store x";
       return;
     }
-    const a = hexToRgb(store.color1);
-    const b = hexToRgb(store.color2);
-    const mix = (from: { r: number; g: number; b: number }, to: { r: number; g: number; b: number }, t: number) => {
-      const c = (x: number, y: number) => Math.round(x + (y - x) * t);
-      return `rgb(${c(from.r, to.r)}, ${c(from.g, to.g)}, ${c(from.b, to.b)})`;
-    };
     root.setAttribute("data-branded", "true");
     root.style.setProperty("--color-ink", store.color1);
     root.style.setProperty("--color-canvas", store.color2);
-    root.style.setProperty("--color-cloud", mix(b, a, 0.06));
-    root.style.setProperty("--color-hairline-soft", mix(b, a, 0.14));
-    root.style.setProperty("--color-hairline", mix(b, a, 0.28));
+    root.style.setProperty("--color-cloud", store.color2 + "20");
+    root.style.setProperty("--color-hairline-soft", store.color2 + "40");
+    root.style.setProperty("--color-hairline", store.color2 + "60");
     root.style.setProperty("--color-sale", store.color1);
     root.style.setProperty("--color-success", store.color1);
     document.title = `${store.name} — ${store.client}`;
+  }, [store]);
 
+  // Keep existing link-rewriting + MutationObserver for dynamic SPA updates
+  useEffect(() => {
     const preserve = (href: string) => {
       if (!href.startsWith("/")) return href;
       try {
         const url = new URL(href, window.location.origin);
         if (url.pathname.startsWith("/api/")) return href;
-        url.searchParams.set("store", store.slug);
+        url.searchParams.set("store", store?.slug ?? "");
         return `${url.pathname}${url.search}${url.hash}`;
       } catch {
         return href;

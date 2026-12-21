@@ -29,6 +29,30 @@
   --breakpoint-xs: 390px;
 }
 
+/* ── Dark mode (class) ── */
+@media (prefers-color-scheme: dark) {
+  :root {
+  }
+}
+[data-theme="dark"] {
+  --color-canvas: #0e0e10;
+  --color-ink: #ececf1;
+  --color-cloud: #18181b;
+  --color-charcoal: #71717a;
+  --color-ash: #a1a1aa;
+  --color-mute: #71717a;
+  --color-stone: #52525b;
+  --color-hairline: #3f3f46;
+  --color-hairline-soft: #27272a;
+  --color-sale: #f43f5e;
+  --color-sale-deep: #fda4af;
+  --color-success: #22c55e;
+  --color-success-bright: #4ade80;
+  --color-info: #3b82f6;
+  --color-accent-teal: #14b8a6;
+  --color-accent-pink: #ec4899;
+}
+
 @layer base {
   html {
     -webkit-tap-highlight-color: transparent;
