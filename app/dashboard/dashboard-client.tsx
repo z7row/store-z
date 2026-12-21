@@ -6,10 +6,23 @@ import { Copy, ExternalLink, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input, Label } from "@/components/ui/input";
-import { STORE_TYPE_LABELS, storeBasePath, type ClientStore, type StoreMap, type StoreType } from "@/lib/client/store-config";
+import {
+  STORE_TYPE_LABELS,
+  slugFromName,
+  storeAbsoluteUrl,
+  storeHref,
+  type ClientStore,
+  type StoreMap,
+  type StoreType,
+} from "@/lib/client/store-config";
 
 const DEFAULT_COLOR_1 = "#111111";
 const DEFAULT_COLOR_2 = "#ffffff";
+
+function absoluteLink(store: ClientStore) {
+  if (typeof window === "undefined") return storeHref(store);
+  return storeAbsoluteUrl(window.location.origin, store);
+}
 
 export function DashboardClient() {
   const [stores, setStores] = useState<StoreMap>({});
@@ -17,9 +30,8 @@ export function DashboardClient() {
   const [client, setClient] = useState("");
   const [name, setName] = useState("");
   const [type, setType] = useState<StoreType>("fashion");
-  const [color1, setColor1] = useState(DEFAULT_COLOR_1);
-  const [color2, setColor2] = useState(DEFAULT_COLOR_2);
   const [saving, setSaving] = useState(false);
+  const [generated, setGenerated] = useState<ClientStore | null>(null);
   const [copied, setCopied] = useState("");
 
   async function load() {
@@ -32,18 +44,36 @@ export function DashboardClient() {
 
   async function create(event: React.FormEvent) {
     event.preventDefault();
+    const draft: ClientStore = {
+      slug: slugFromName(name) || `store-${Date.now().toString(36)}`,
+      client: client.trim(),
+      name: name.trim(),
+      type,
+      color1: DEFAULT_COLOR_1,
+      color2: DEFAULT_COLOR_2,
+      createdAt: new Date().toISOString(),
+    };
+    // The link works from the parameters alone - show it immediately.
+    setGenerated(draft);
+    setName("");
+    setClient("");
     setSaving(true);
-    const res = await fetch("/api/stores", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ client, name, type, color1, color2 }),
-    });
-    setSaving(false);
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) { toast.error(data.error ?? "حصل خطأ"); return; }
-    toast.success("اتعمل الرابط");
-    setClient(""); setName(""); setColor1(DEFAULT_COLOR_1); setColor2(DEFAULT_COLOR_2);
-    await load();
+    try {
+      const res = await fetch("/api/stores", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(draft),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data?.slug) {
+        setGenerated(data as ClientStore);
+        await load();
+      }
+    } catch {
+      // saving is a convenience only - the generated link still works
+    } finally {
+      setSaving(false);
+    }
   }
 
   async function remove(slug: string) {
@@ -53,18 +83,15 @@ export function DashboardClient() {
     await load();
   }
 
-  function fullLink(store: ClientStore) {
-    const base = storeBasePath(store.type);
-    return `${window.location.origin}${base}${base.endsWith("/") ? "?" : "?"}store=${store.slug}`;
-  }
-
-  async function copy(slug: string) {
-    const store = stores[slug];
-    if (!store) return;
-    await navigator.clipboard.writeText(fullLink(store));
-    setCopied(slug);
-    toast.success("اتنسخ الرابط");
-    setTimeout(() => setCopied(""), 1800);
+  async function copy(store: ClientStore) {
+    try {
+      await navigator.clipboard.writeText(absoluteLink(store));
+      setCopied(store.slug);
+      toast.success("اتنسخ الرابط");
+      setTimeout(() => setCopied(""), 1800);
+    } catch {
+      toast.error("مش قادر أنسخ الرابط");
+    }
   }
 
   async function logout() {
@@ -77,7 +104,7 @@ export function DashboardClient() {
   return (
     <div className="container-store py-8 md:py-12">
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div><h1 className="type-h1">لوحة التحكم</h1><p className="mt-1 text-sm text-mute">اعمل رابط متجر جاهز بالاسم واللونين ونوع المتجر.</p></div>
+        <div><h1 className="type-h1">لوحة التحكم</h1><p className="mt-1 text-sm text-mute">اعمل رابط متجر بالاسم والنوع - الاسم بيتبدل فوراً لما الرابط يتفتح.</p></div>
         <Button variant="outline" onClick={logout}>تسجيل الخروج</Button>
       </div>
 
@@ -93,31 +120,27 @@ export function DashboardClient() {
                 {(Object.keys(STORE_TYPE_LABELS) as StoreType[]).map((key) => <option key={key} value={key}>{STORE_TYPE_LABELS[key]}</option>)}
               </select>
             </div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div>
-                <Label htmlFor="color1">اللون الأساسي</Label>
-                <div className="flex items-center gap-2">
-                  <input id="color1" type="color" value={color1} onChange={(e) => setColor1(e.target.value)} className="h-12 w-16 cursor-pointer rounded-md border border-hairline bg-canvas p-1" aria-label="اختر اللون الأساسي" />
-                  <Input value={color1} onChange={(e) => setColor1(e.target.value)} dir="ltr" className="tnum text-start" aria-label="كود اللون الأساسي" />
-                </div>
-              </div>
-              <div>
-                <Label htmlFor="color2">اللون الثاني</Label>
-                <div className="flex items-center gap-2">
-                  <input id="color2" type="color" value={color2} onChange={(e) => setColor2(e.target.value)} className="h-12 w-16 cursor-pointer rounded-md border border-hairline bg-canvas p-1" aria-label="اختر اللون الثاني" />
-                  <Input value={color2} onChange={(e) => setColor2(e.target.value)} dir="ltr" className="tnum text-start" aria-label="كود اللون الثاني" />
-                </div>
-              </div>
-            </div>
-            <div className="border border-hairline-soft p-4">
-              <p className="text-xs text-mute">معاينة</p>
-              <div className="mt-3 flex items-center justify-between p-4" style={{ backgroundColor: color2, color: color1 }}>
-                <span className="text-xl font-bold">{name || "اسم المتجر"}</span>
-                <span className="text-xs tracking-widest opacity-70">{STORE_TYPE_LABELS[type]}</span>
-              </div>
-            </div>
           </div>
           <Button type="submit" className="mt-6 w-full" disabled={saving || !client.trim() || !name.trim()}><Plus className="h-4 w-4" strokeWidth={1.75} /> {saving ? "جاري الحفظ..." : "اعمل الرابط"}</Button>
+
+          {generated && (
+            <div className="mt-6 border border-hairline-soft p-4">
+              <p className="text-xs text-mute">الرابط الجاهز</p>
+              <p className="mt-1 break-all text-xs text-ink" dir="ltr">{absoluteLink(generated)}</p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <Button type="button" size="sm" variant="outline" onClick={() => copy(generated)}>
+                  {copied === generated.slug ? "اتنسخ" : "نسخ الرابط"}
+                  <Copy className="h-3.5 w-3.5" strokeWidth={1.75} />
+                </Button>
+                <Button type="button" size="sm" asChild>
+                  <Link href={storeHref(generated)} target="_blank">
+                    افتح الرابط
+                    <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.75} />
+                  </Link>
+                </Button>
+              </div>
+            </div>
+          )}
         </form>
 
         <div>
@@ -132,15 +155,11 @@ export function DashboardClient() {
                     <div><p className="font-medium text-ink">{store.name}</p><p className="mt-0.5 text-xs text-mute">{store.client} · {STORE_TYPE_LABELS[store.type]}</p></div>
                     <button type="button" onClick={() => remove(store.slug)} className="flex h-8 w-8 items-center justify-center rounded-full text-stone hover:bg-cloud hover:text-sale" aria-label={`مسح ${store.name}`}><Trash2 className="h-4 w-4" strokeWidth={1.75} /></button>
                   </div>
-                  <div className="mt-3 flex items-center gap-2">
-                    <span className="h-6 w-6 rounded-full border border-hairline" style={{ backgroundColor: store.color1 }} aria-label={`اللون الأساسي ${store.color1}`} />
-                    <span className="h-6 w-6 rounded-full border border-hairline" style={{ backgroundColor: store.color2 }} aria-label={`اللون الثاني ${store.color2}`} />
-                  </div>
+                  <p className="mt-2 truncate text-[11px] text-mute" dir="ltr">{absoluteLink(store)}</p>
                   <div className="mt-3 flex flex-wrap gap-2">
-                    <Button size="sm" variant="outline" onClick={() => copy(store.slug)}>{copied === store.slug ? "اتنسخ" : "نسخ الرابط"}<Copy className="h-3.5 w-3.5" strokeWidth={1.75} /></Button>
-                    <Button size="sm" asChild><Link href={`/api/preview?store=${store.slug}`} target="_blank">افتح الرابط<ExternalLink className="h-3.5 w-3.5" strokeWidth={1.75} /></Link></Button>
+                    <Button size="sm" variant="outline" onClick={() => copy(store)}>{copied === store.slug ? "اتنسخ" : "نسخ الرابط"}<Copy className="h-3.5 w-3.5" strokeWidth={1.75} /></Button>
+                    <Button size="sm" asChild><Link href={storeHref(store)} target="_blank">افتح الرابط<ExternalLink className="h-3.5 w-3.5" strokeWidth={1.75} /></Link></Button>
                   </div>
-                  <p className="mt-2 truncate text-[11px] text-mute" dir="ltr">{typeof window !== "undefined" ? fullLink(store) : `/api/preview?store=${store.slug}`}</p>
                 </li>
               ))}
             </ul>

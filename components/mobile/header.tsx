@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ChevronLeft, Menu, Search, ShoppingBag, X } from "lucide-react";
 import { Logo } from "@/components/logo";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { useMobileStore, cartCount } from "@/lib/mobile/store";
@@ -59,6 +60,7 @@ export function MobileHeader() {
             <button type="button" onClick={() => setMobileSearch((open) => !open)} className="flex h-10 w-10 items-center justify-center rounded-full text-ink hover:bg-cloud lg:hidden" aria-label="بحث" aria-expanded={mobileSearch}>
               {mobileSearch ? <X className="h-5 w-5" strokeWidth={1.75} /> : <Search className="h-5 w-5" strokeWidth={1.75} />}
             </button>
+            <ThemeToggle />
             <button type="button" onClick={() => setCartOpen(true)} className="relative flex h-10 w-10 items-center justify-center rounded-full bg-cloud text-ink hover:bg-hairline-soft" aria-label={`السلة، ${count} قطعة`}>
               <ShoppingBag className="h-5 w-5" strokeWidth={1.75} />
               {count > 0 && <span className="absolute -end-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-ink px-1 text-[10px] font-semibold leading-none text-canvas">{count}</span>}

@@ -3,6 +3,12 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import type { ClientStore } from "@/lib/client/store-config";
+import {
+  BRANDING_DEFAULT_COLOR_1,
+  BRANDING_DEFAULT_COLOR_2,
+  BRANDING_STORAGE_KEY,
+  STORE_MAP,
+} from "@/lib/client/store-map";
 
 interface BrandingValue {
   store: ClientStore | null;
@@ -15,132 +21,92 @@ export function useBranding() {
   return useContext(BrandingContext);
 }
 
-// Client-side store map for URL-based branding without database lookups.
-// Populated from data/stores.json - add new stores via the dashboard.
-// This map enables instant ?store= slug branding without API fetch on initial render.
-const STORE_MAP: Record<string, ClientStore> = {
-  "zeyad-x": {
-    slug: "zeyad-x",
-    client: "zeyad",
-    name: "Zeyad x",
-    type: "mobile",
-    color1: "#FF0000",
-    color2: "#000000",
-    createdAt: "2026-12-21T06:57:20.163Z",
-  },
-  "store-mxwxzsxh": {
-    slug: "store-mxwxzsxh",
-    client: "Doloremque earum lab",
-    name: "مصري",
-    type: "fashion",
-    color1: "#111111",
-    color2: "#ffffff",
-    createdAt: "2026-12-21T07:17:22.613Z",
-  },
-  "zeyad-maher": {
-    slug: "zeyad-maher",
-    client: "اختبار يا جدعان",
-    name: "Zeyad Maher",
-    type: "mobile",
-    color1: "#111111",
-    color2: "#ffffff",
-    createdAt: "2026-12-21T08:06:23.739Z",
-  },
-  // To add new stores: use the dashboard → "إنشاء متجر" → will auto-add to this map
-  // or manually add entries following the format above;
-};
+function validHex(value: string | null | undefined, fallback: string) {
+  return value && /^#[0-9a-fA-F]{6}$/.test(value) ? value : fallback;
+}
+
+function hexToRgb(hex: string) {
+  const clean = hex.replace("#", "");
+  return {
+    r: parseInt(clean.slice(0, 2), 16),
+    g: parseInt(clean.slice(2, 4), 16),
+    b: parseInt(clean.slice(4, 6), 16),
+  };
+}
+
+// Builds the branding straight from the URL parameters - no API call.
+export function brandingFromParams(params: URLSearchParams): ClientStore | null {
+  const slug = params.get("store");
+  if (!slug) return null;
+  const known = STORE_MAP[slug];
+  const type = params.get("type");
+  return {
+    slug,
+    client: params.get("client") ?? known?.client ?? "",
+    name: params.get("name") ?? known?.name ?? slug,
+    type: type === "mobile" || type === "fashion" ? type : (known?.type ?? "fashion"),
+    color1: validHex(params.get("c1") ?? known?.color1, BRANDING_DEFAULT_COLOR_1),
+    color2: validHex(params.get("c2") ?? known?.color2, BRANDING_DEFAULT_COLOR_2),
+    createdAt: known?.createdAt ?? "",
+  };
+}
+
+function readStoredBranding(): ClientStore | null {
+  try {
+    const raw = window.sessionStorage.getItem(BRANDING_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as ClientStore | null;
+    return parsed && typeof parsed === "object" && parsed.slug ? parsed : null;
+  } catch {
+    return null;
+  }
+}
 
 export function BrandingProvider({ children }: { children: React.ReactNode }) {
   const searchParams = useSearchParams();
-  const slug = searchParams.get("store");
-  const hasSlug = !!slug;
+  const query = searchParams.toString();
+  const [store, setStore] = useState<ClientStore | null>(null);
 
-  // Initial state: if ?store=slug is present, look it up in the client-side map
-  // otherwise store is null and we show no branded styling
-  const [store, setStore] = useState<ClientStore | null>(
-    hasSlug ? (STORE_MAP[slug] ?? null) : null
-  );
-  const [loading, setLoading] = useState(hasSlug ? !!STORE_MAP[slug] : false);
-
-  // If slug changed (SPA navigation), re-lookup without re-fetching API
+  // Resolve after hydration so server and first client render always match.
+  // The boot script already applied the colors before paint, so nothing flashes.
   useEffect(() => {
-    if (!slug) {
-      setStore(null);
-      setLoading(false);
-      return;
+    const fromUrl = brandingFromParams(new URLSearchParams(query));
+    if (fromUrl) {
+      try {
+        window.sessionStorage.setItem(BRANDING_STORAGE_KEY, JSON.stringify(fromUrl));
+      } catch {
+        // storage can be unavailable (private mode) - branding still applies
+      }
+      setStore(fromUrl);
+    } else {
+      setStore(readStoredBranding());
     }
-    const found = STORE_MAP[slug] ?? null;
-    if (found !== store) {
-      setStore(found);
-      setLoading(!!found);
-    }
-  }, [slug, store]);
+  }, [query]);
 
-  // Apply branding colors/attrs to <html> immediately based on the store state
   useEffect(() => {
+    if (!store) return;
     const root = document.documentElement;
-    if (!store) {
-      root.removeAttribute("data-branded");
-      root.style.removeProperty("--color-ink");
-      root.style.removeProperty("--color-canvas");
-      root.style.removeProperty("--color-cloud");
-      root.style.removeProperty("--color-hairline");
-      root.style.removeProperty("--color-hairline-soft");
-      root.style.removeProperty("--color-sale");
-      root.style.removeProperty("--color-success");
-      document.title = "Store x";
-      return;
-    }
+    const a = hexToRgb(store.color1);
+    const b = hexToRgb(store.color2);
+    const mix = (
+      from: { r: number; g: number; b: number },
+      to: { r: number; g: number; b: number },
+      t: number,
+    ) => {
+      const c = (x: number, y: number) => Math.round(x + (y - x) * t);
+      return `rgb(${c(from.r, to.r)}, ${c(from.g, to.g)}, ${c(from.b, to.b)})`;
+    };
     root.setAttribute("data-branded", "true");
     root.style.setProperty("--color-ink", store.color1);
     root.style.setProperty("--color-canvas", store.color2);
-    root.style.setProperty("--color-cloud", store.color2 + "20");
-    root.style.setProperty("--color-hairline-soft", store.color2 + "40");
-    root.style.setProperty("--color-hairline", store.color2 + "60");
+    root.style.setProperty("--color-cloud", mix(b, a, 0.06));
+    root.style.setProperty("--color-hairline-soft", mix(b, a, 0.14));
+    root.style.setProperty("--color-hairline", mix(b, a, 0.28));
     root.style.setProperty("--color-sale", store.color1);
     root.style.setProperty("--color-success", store.color1);
-    document.title = `${store.name} — ${store.client}`;
+    document.title = store.client ? `${store.name} — ${store.client}` : store.name;
   }, [store]);
 
-  // Keep existing link-rewriting + MutationObserver for dynamic SPA updates
-  useEffect(() => {
-    const preserve = (href: string) => {
-      if (!href.startsWith("/")) return href;
-      try {
-        const url = new URL(href, window.location.origin);
-        if (url.pathname.startsWith("/api/")) return href;
-        url.searchParams.set("store", store?.slug ?? "");
-        return `${url.pathname}${url.search}${url.hash}`;
-      } catch {
-        return href;
-      }
-    };
-    const applyToLinks = () => {
-      document.querySelectorAll<HTMLAnchorElement>("a[href^=\"/\"]").forEach((anchor) => {
-        const raw = anchor.getAttribute("href") ?? "";
-        if (raw.includes("store=")) return;
-        anchor.dataset.originalHref ??= raw;
-        anchor.setAttribute("href", preserve(anchor.dataset.originalHref));
-      });
-    };
-    applyToLinks();
-    let frame = 0;
-    const observer = new MutationObserver(() => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(applyToLinks);
-    });
-    observer.observe(document.body, {
-      childList: true,
-      subtree: true,
-      attributes: true,
-      attributeFilter: ["href"],
-    });
-    return () => {
-      observer.disconnect();
-      cancelAnimationFrame(frame);
-    };
-  }, [store]);
-
-  const value = useMemo(() => ({ store, loading }), [store, loading]);
+  const value = useMemo(() => ({ store, loading: false }), [store]);
   return <BrandingContext.Provider value={value}>{children}</BrandingContext.Provider>;
 }

@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { Logo } from "./logo";
 import { CartDrawer } from "./cart-drawer";
+import { ThemeToggle } from "./theme-toggle";
 import { Button } from "./ui/button";
 import { Dialog, DialogContent, DialogTitle } from "./ui/dialog";
 import { useStore, cartCount } from "@/lib/store";
@@ -121,6 +122,8 @@ export function Header() {
             >
               <LayoutDashboard className="h-5 w-5" strokeWidth={1.75} />
             </Link>
+
+            <ThemeToggle />
 
             <button
               type="button"

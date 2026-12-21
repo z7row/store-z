@@ -3,6 +3,7 @@ import { Readex_Pro } from "next/font/google";
 import { Suspense } from "react";
 import { Toaster } from "sonner";
 import { BrandingProvider } from "@/components/branding";
+import { buildBootScript } from "@/lib/client/boot-script";
 import "./globals.css";
 
 const readex = Readex_Pro({
@@ -37,9 +38,16 @@ export const viewport: Viewport = {
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const bootScript = buildBootScript();
   return (
-    <html lang="ar" dir="rtl" className={readex.variable}>
+    <html
+      lang="ar"
+      dir="rtl"
+      className={readex.variable}
+      suppressHydrationWarning
+    >
       <body>
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
         <Suspense fallback={null}>
           <BrandingProvider>{children}</BrandingProvider>
         </Suspense>

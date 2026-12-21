@@ -16,6 +16,11 @@
 
 ### 1. البناء (Build)
 
+> **مهم (إصلاح ديسمبر 2026):** على Cloudflare Workers Builds، أمر البناء هو `npm run build` وأمر النشر `npx wrangler deploy`.
+> عشان كدا `npm run build` بقى يشغّل `opennextjs-cloudflare build` (وإلا الـ deploy بيفشل برسالة
+> `Could not find compiled Open Next config, did you run the build command?`).
+> للبناء العادي بدون OpenNext استخدم `npm run build:next`.
+
 ```bash
 SWC_NATIVE_BINDING_CACHE_SKIP_SECURITY_CHECK=1 npx opennextjs-cloudflare build
 ```

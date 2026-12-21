@@ -16,8 +16,8 @@ export async function POST(request: Request) {
   const client = body?.client?.trim() ?? "";
   const name = body?.name?.trim() ?? "";
   const type = body?.type as StoreType;
-  const color1 = body?.color1?.trim() ?? "";
-  const color2 = body?.color2?.trim() ?? "";
+  const color1 = body?.color1?.trim() || "#111111";
+  const color2 = body?.color2?.trim() || "#ffffff";
   if (!client || !name || (type !== "fashion" && type !== "mobile") || !isValidHex(color1) || !isValidHex(color2)) {
     return NextResponse.json({ error: "بيانات غير كاملة أو غير صحيحة" }, { status: 400 });
   }

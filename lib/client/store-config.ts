@@ -37,3 +37,24 @@ export function slugFromName(value: string) {
 export function storeBasePath(type: StoreType) {
   return type === "mobile" ? "/mobile_store" : "/";
 }
+
+type LinkStore = Pick<ClientStore, "slug" | "client" | "name" | "type">;
+
+// Branding travels inside the URL so a store page opens fully branded
+// without any database lookup.
+export function storeBrandingParams(store: LinkStore) {
+  const params = new URLSearchParams();
+  params.set("store", store.slug);
+  if (store.client) params.set("client", store.client);
+  if (store.name) params.set("name", store.name);
+  params.set("type", store.type);
+  return params.toString();
+}
+
+export function storeHref(store: LinkStore) {
+  return `${storeBasePath(store.type)}?${storeBrandingParams(store)}`;
+}
+
+export function storeAbsoluteUrl(origin: string, store: LinkStore) {
+  return `${origin.replace(/\/$/, "")}${storeHref(store)}`;
+}

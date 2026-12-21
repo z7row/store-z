@@ -15,12 +15,13 @@ async function ensureFile() {
 }
 
 export async function readStores(): Promise<StoreMap> {
-  await ensureFile();
   try {
+    await ensureFile();
     const raw = await fs.readFile(FILE, "utf8");
     const parsed = JSON.parse(raw) as StoreMap;
     return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
   } catch {
+    // read-only filesystem (e.g. Cloudflare Workers) or corrupt file
     return {};
   }
 }

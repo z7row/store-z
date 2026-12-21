@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
+import { storeHref } from "@/lib/client/store-config";
 import { useBranding } from "./branding";
 
 export function Logo({
@@ -17,11 +18,7 @@ export function Logo({
   const name = store?.name ?? "Store x";
   const sub = store?.client ?? "STORE X";
   const inMobileStore = pathname.startsWith("/mobile_store");
-  const href = store
-    ? `/api/preview?store=${store.slug}`
-    : inMobileStore
-      ? "/mobile_store"
-      : "/";
+  const href = store ? storeHref(store) : inMobileStore ? "/mobile_store" : "/";
 
   return (
     <Link
