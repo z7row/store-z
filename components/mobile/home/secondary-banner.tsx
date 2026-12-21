@@ -12,11 +12,10 @@ export function MobileSecondaryBanner() {
         sizes="100vw"
         className="object-cover object-center"
       />
-      <div className="absolute inset-x-0 bottom-0 h-2/3 bg-linear-to-t from-canvas/90 via-canvas/35 to-transparent" aria-hidden />
       <div className="container-store relative flex h-full items-end pb-10 md:pb-12">
-        <div className="max-w-xl text-ink">
+        <div className="max-w-xl text-white">
           <h2 className="type-h1 md:text-[40px]">مستعمل… بس بحالة ممتازة</h2>
-          <p className="mt-2 max-w-sm text-sm text-ink/80">
+          <p className="mt-2 max-w-sm text-sm text-white/80">
             أجهزة مفحوصة وواضحة الحالة والمواصفات، بأسعار تناسب كل ميزانية.
           </p>
           <Button
