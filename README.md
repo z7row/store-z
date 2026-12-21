@@ -1,6 +1,6 @@
-# Store x — سنيكرز واستريت وير
+# Store x
 
-متجر تجريبي لسنيكرز واستريت وير، مبني بـ Next.js 15 (App Router)، TypeScript،
+ Next.js 15 (App Router)، TypeScript،
 Tailwind، shadcn/ui، و Zustand. كل البيانات محلية في المتصفح (localStorage) —
 مفيش backend ولا قاعدة بيانات ولا APIs خارجية.
 
