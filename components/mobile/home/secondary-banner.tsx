@@ -6,7 +6,7 @@ export function MobileSecondaryBanner() {
   return (
     <section className="relative h-[380px] w-full overflow-hidden bg-ink md:h-[460px]">
       <Image
-        src="/mobile/hero/hero-dark.jpg"
+        src="/mobile/hero/hero-black.jpg"
         alt="موبايلات مستعملة بحالة مفحوصة"
         fill
         sizes="100vw"

@@ -6,7 +6,7 @@ export function MobileHero() {
   return (
     <section className="relative h-[62vh] min-h-[430px] max-h-[700px] w-full overflow-hidden bg-ink">
       <Image
-        src="/mobile/hero/hero-night.jpg"
+        src="/mobile/hero/hero-dark.jpg"
         alt="موبايلات وسماعات وساعات بأحدث الموديلات"
         fill
         priority
