@@ -129,7 +129,7 @@ export function Footer() {
 
       <div className="border-t border-hairline-soft">
         <div className="container-store flex flex-col items-center justify-between gap-3 py-5 text-xs text-mute sm:flex-row">
-          <p>© 2026 Store x. جميع الحقوق محفوظة.</p>
+          <p>© 2026 جميع الحقوق محفوظة.</p>
           <div className="flex items-center gap-3">
             <span className="rounded-full bg-cloud px-3 py-1 text-[11px] font-medium text-ink">
               نسخة تجريبية

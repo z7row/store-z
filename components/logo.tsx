@@ -1,5 +1,9 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
+import { useBranding } from "./branding";
 
 export function Logo({
   className,
@@ -8,10 +12,21 @@ export function Logo({
   className?: string;
   light?: boolean;
 }) {
+  const pathname = usePathname();
+  const { store } = useBranding();
+  const name = store?.name ?? "Store x";
+  const sub = store?.client ?? "STORE X";
+  const inMobileStore = pathname.startsWith("/mobile_store");
+  const href = store
+    ? `/api/preview?store=${store.slug}`
+    : inMobileStore
+      ? "/mobile_store"
+      : "/";
+
   return (
     <Link
-      href="/"
-      aria-label="Store x — الصفحة الرئيسية"
+      href={href}
+      aria-label={`${name} — الصفحة الرئيسية`}
       className={cn(
         "inline-flex flex-col items-start leading-none",
         light ? "text-canvas" : "text-ink",
@@ -19,10 +34,10 @@ export function Logo({
       )}
     >
       <span className="text-[26px] font-bold leading-none tracking-tight">
-        Store x
+        {name}
       </span>
       <span className="mt-1 text-[9px] font-medium tracking-[0.35em] opacity-60">
-        STORE X
+        {sub}
       </span>
     </Link>
   );

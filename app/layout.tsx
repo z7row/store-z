@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Readex_Pro } from "next/font/google";
+import { Suspense } from "react";
 import { Toaster } from "sonner";
+import { BrandingProvider } from "@/components/branding";
 import "./globals.css";
 
 const readex = Readex_Pro({
@@ -11,16 +13,16 @@ const readex = Readex_Pro({
 
 export const metadata: Metadata = {
   title: {
-    default: "Store x — سنيكرز واستريت وير",
+    default: "Store x",
     template: "%s | Store x",
   },
   description:
-    "Store x: سنيكرز وتيشيرتات وهوديز بستايل الشارع. شحن لكل المحافظات والدفع عند الاستلام.",
+    "Store x: تيشيرتات وهوديز بستايل الشارع. شحن لكل المحافظات والدفع عند الاستلام.",
   metadataBase: new URL("https://storex.example"),
   openGraph: {
-    title: "Store x — سنيكرز واستريت وير",
+    title: "Store x",
     description:
-      "سنيكرز وتيشيرتات وهوديز بستايل الشارع. شحن لكل محافظات مصر.",
+      "تيشيرتات وهوديز بستايل الشارع. شحن لكل محافظات مصر.",
     locale: "ar_EG",
     type: "website",
   },
@@ -38,7 +40,9 @@ export default function RootLayout({
   return (
     <html lang="ar" dir="rtl" className={readex.variable}>
       <body>
-        {children}
+        <Suspense fallback={null}>
+          <BrandingProvider>{children}</BrandingProvider>
+        </Suspense>
         <Toaster
           position="bottom-center"
           toastOptions={{
