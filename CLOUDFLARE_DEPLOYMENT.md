@@ -17,9 +17,11 @@
 ### 1. البناء (Build)
 
 > **مهم (إصلاح ديسمبر 2026):** على Cloudflare Workers Builds، أمر البناء هو `npm run build` وأمر النشر `npx wrangler deploy`.
-> عشان كدا `npm run build` بقى يشغّل `opennextjs-cloudflare build` (وإلا الـ deploy بيفشل برسالة
-> `Could not find compiled Open Next config, did you run the build command?`).
-> للبناء العادي بدون OpenNext استخدم `npm run build:next`.
+> `wrangler deploy` بيدور على ناتج OpenNext في `.open-next/`، و`next build` لوحده مش بينتجه.
+> عشان كدا بعد `next build` فيه hook اسمه `postbuild` (`scripts/cloudflare-postbuild.mjs`) بيشغّل
+> `opennextjs-cloudflare build --skipNextBuild` - **بس** لما يكون فيه متغير `WORKERS_CI` أو `CF_PAGES`
+> (يعني جوه Cloudflare). محلياً البناء بيفضل `next build` عادي بدون أي تغيير.
+> للبناء الكامل يدوياً: `npm run build:cf`.
 
 ```bash
 SWC_NATIVE_BINDING_CACHE_SKIP_SECURITY_CHECK=1 npx opennextjs-cloudflare build
